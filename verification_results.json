@@ -1,0 +1,312 @@
+{
+  "adaptive_stars": {
+    "2": [
+      {
+        "assignments": 2,
+        "leaves": 1,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 4,
+        "leaves": 2,
+        "loss_assignments": 2
+      },
+      {
+        "assignments": 8,
+        "leaves": 3,
+        "loss_assignments": 6
+      },
+      {
+        "assignments": 16,
+        "leaves": 4,
+        "loss_assignments": 14
+      },
+      {
+        "assignments": 32,
+        "leaves": 5,
+        "loss_assignments": 30
+      },
+      {
+        "assignments": 64,
+        "leaves": 6,
+        "loss_assignments": 62
+      },
+      {
+        "assignments": 128,
+        "leaves": 7,
+        "loss_assignments": 126
+      },
+      {
+        "assignments": 256,
+        "leaves": 8,
+        "loss_assignments": 254
+      }
+    ],
+    "3": [
+      {
+        "assignments": 3,
+        "leaves": 1,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 9,
+        "leaves": 2,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 27,
+        "leaves": 3,
+        "loss_assignments": 6
+      },
+      {
+        "assignments": 81,
+        "leaves": 4,
+        "loss_assignments": 36
+      },
+      {
+        "assignments": 243,
+        "leaves": 5,
+        "loss_assignments": 150
+      },
+      {
+        "assignments": 729,
+        "leaves": 6,
+        "loss_assignments": 540
+      },
+      {
+        "assignments": 2187,
+        "leaves": 7,
+        "loss_assignments": 1806
+      },
+      {
+        "assignments": 6561,
+        "leaves": 8,
+        "loss_assignments": 5796
+      },
+      {
+        "assignments": 19683,
+        "leaves": 9,
+        "loss_assignments": 18150
+      },
+      {
+        "assignments": 59049,
+        "leaves": 10,
+        "loss_assignments": 55980
+      },
+      {
+        "assignments": 177147,
+        "leaves": 11,
+        "loss_assignments": 171006
+      },
+      {
+        "assignments": 531441,
+        "leaves": 12,
+        "loss_assignments": 519156
+      },
+      {
+        "assignments": 1594323,
+        "leaves": 13,
+        "loss_assignments": 1569750
+      },
+      {
+        "assignments": 4782969,
+        "leaves": 14,
+        "loss_assignments": 4733820
+      }
+    ],
+    "4": [
+      {
+        "assignments": 4,
+        "leaves": 1,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 16,
+        "leaves": 2,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 64,
+        "leaves": 3,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 256,
+        "leaves": 4,
+        "loss_assignments": 24
+      },
+      {
+        "assignments": 1024,
+        "leaves": 5,
+        "loss_assignments": 240
+      },
+      {
+        "assignments": 4096,
+        "leaves": 6,
+        "loss_assignments": 1560
+      },
+      {
+        "assignments": 16384,
+        "leaves": 7,
+        "loss_assignments": 8400
+      },
+      {
+        "assignments": 65536,
+        "leaves": 8,
+        "loss_assignments": 40824
+      },
+      {
+        "assignments": 262144,
+        "leaves": 9,
+        "loss_assignments": 186480
+      },
+      {
+        "assignments": 1048576,
+        "leaves": 10,
+        "loss_assignments": 818520
+      }
+    ],
+    "5": [
+      {
+        "assignments": 5,
+        "leaves": 1,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 25,
+        "leaves": 2,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 125,
+        "leaves": 3,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 625,
+        "leaves": 4,
+        "loss_assignments": 0
+      },
+      {
+        "assignments": 3125,
+        "leaves": 5,
+        "loss_assignments": 120
+      }
+    ]
+  },
+  "affine_coordinate_steps": 108,
+  "auxiliary_sampler_checks": {
+    "offer_subgraph_checks": 282,
+    "path_factor_outcomes": 5,
+    "triangle_factor_outcomes": 10,
+    "tripartite_marginal": "1/9"
+  },
+  "clipped_deletions": 18496,
+  "clique_neighborhoods_by_order": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 8,
+    "4": 64,
+    "5": 1024
+  },
+  "conditional_completion_laws": {
+    "finite_fugacity_exteriors": 3780,
+    "maximum_set_exteriors": 2248
+  },
+  "conditional_gibbs_identities": 160,
+  "countermodels": {
+    "eight_block_loss": "10339078264865216575/18446744073709551616",
+    "path_covariances": 16,
+    "primary_loss_given_remote_survival": {
+      "0": "1/4",
+      "1": "2/5",
+      "2": "4/7",
+      "3": "8/11",
+      "4": "16/19",
+      "5": "32/35"
+    },
+    "shared_clocks": 16,
+    "two_leaf_targets": 4
+  },
+  "finite_fugacity_initialization": {
+    "all_feasible_clique_numbers": true,
+    "degrees": [
+      2,
+      64
+    ],
+    "pairs_checked": 2079
+  },
+  "full_information_games": [
+    {
+      "graph": "C4",
+      "painter_wins": true,
+      "tokens": 2
+    },
+    {
+      "graph": "C5",
+      "painter_wins": false,
+      "tokens": 2
+    },
+    {
+      "graph": "K2,3",
+      "painter_wins": true,
+      "tokens": 2
+    },
+    {
+      "graph": "K2,4",
+      "painter_wins": false,
+      "tokens": 2
+    },
+    {
+      "graph": "K3,3",
+      "painter_wins": false,
+      "tokens": 2
+    },
+    {
+      "graph": "K3,3",
+      "painter_wins": true,
+      "tokens": 3
+    },
+    {
+      "graph": "cube",
+      "painter_wins": false,
+      "tokens": 2
+    }
+  ],
+  "one_token_round_covers": 2425,
+  "sparse_moment_checks": 128,
+  "status": "passed",
+  "triangle_free_initialization": [
+    {
+      "certified_log_slack_at_least": 172,
+      "degree": 8886111,
+      "tokens": 1897836
+    },
+    {
+      "certified_log_slack_at_least": 171,
+      "degree": 10000000,
+      "tokens": 2092809
+    },
+    {
+      "certified_log_slack_at_least": 142,
+      "degree": 1073741824,
+      "tokens": 123555477
+    },
+    {
+      "certified_log_slack_at_least": 135,
+      "degree": 1000000000000,
+      "tokens": 68146797710
+    },
+    {
+      "certified_log_slack_at_least": 148,
+      "degree": 18446744073709551616,
+      "tokens": 615213244773495817
+    },
+    {
+      "certified_log_slack_at_least": 168,
+      "degree": 100000000000000000000000000,
+      "tokens": 2242613787710230807642314
+    }
+  ]
+}

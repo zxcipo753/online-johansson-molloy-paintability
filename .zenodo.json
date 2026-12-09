@@ -1,0 +1,37 @@
+{
+  "title": "Online List Coloring of Triangle-Free, Clique-Free, and Locally Sparse Graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "<p>For every finite triangle-free graph of maximum degree d with ln d at least 16, the paint number is at most the ceiling of d/(ln d \u2212 3 ln ln d \u2212 3). If every open neighborhood is q-colorable for fixed q, the paint number is O<sub>q</sub>(d/ln d), answering Question 4.1 of Bradshaw and Zeng for every fixed chromatic number. Both bounds are uniform in the order of the graph.</p><p>A conditional form of Shearer\u2019s lemma chooses a legal reply at the current offer. Hard-core sampling gives further bounds for graphs with an excluded clique or with few triangles through each vertex. At clique number \u03c9, a large fugacity gives the ceiling of d/2 + (ln d + 2)/ln(\u03c9/(\u03c9 \u2212 1)) for every d at least two. For bipartite graphs, an exact calculation on a star identifies the maximum adaptive loss probability with the probability that independent coupons occupy every bin.</p>",
+  "keywords": [
+    "online list coloring",
+    "paint number",
+    "hard-core model",
+    "Shearer region",
+    "triangle-free graphs",
+    "05C15",
+    "05D40"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "CC-BY-4.0"
+}

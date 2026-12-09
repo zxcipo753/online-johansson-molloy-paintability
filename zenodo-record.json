@@ -1,0 +1,101 @@
+{
+  "metadata": {
+    "title": "Online List Coloring of Triangle-Free, Clique-Free, and Locally Sparse Graphs",
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "publication_date": "2026-12-10",
+    "version": "1.0.0",
+    "publisher": "Zenodo",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": [],
+        "role": {
+          "id": "contactperson"
+        }
+      }
+    ],
+    "description": "<p>For every finite triangle-free graph of maximum degree d with ln d at least 16, the paint number is at most the ceiling of d/(ln d \u2212 3 ln ln d \u2212 3). If every open neighborhood is q-colorable for fixed q, the paint number is O<sub>q</sub>(d/ln d), answering Question 4.1 of Bradshaw and Zeng for every fixed chromatic number. Both bounds are uniform in the order of the graph.</p><p>A conditional form of Shearer\u2019s lemma chooses a legal reply at the current offer. Hard-core sampling gives further bounds for graphs with an excluded clique or with few triangles through each vertex. At clique number \u03c9, a large fugacity gives the ceiling of d/2 + (ln d + 2)/ln(\u03c9/(\u03c9 \u2212 1)) for every d at least two. For bipartite graphs, an exact calculation on a star identifies the maximum adaptive loss probability with the probability that independent coupons occupy every bin.</p>",
+    "subjects": [
+      {
+        "subject": "online list coloring"
+      },
+      {
+        "subject": "paint number"
+      },
+      {
+        "subject": "hard-core model"
+      },
+      {
+        "subject": "Shearer region"
+      },
+      {
+        "subject": "triangle-free graphs"
+      },
+      {
+        "subject": "05C15"
+      },
+      {
+        "subject": "05D40"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ]
+  },
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "files": {
+    "enabled": true
+  }
+}

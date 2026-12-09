@@ -1,0 +1,952 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=.93in,bottom=.97in,footskip=.43in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Online List Coloring of Triangle-Free, Clique-Free, and Locally Sparse Graphs},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Combinatorics},
+  pdfkeywords={online list coloring, paint number, hard-core model, Shearer region, triangle-free graphs, 05C15, 05D40}}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\pnt}{\chi_{\mathrm P}}
+\newcommand{\ddp}{\chi_{\mathrm{DPP}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sh}{\mathcal S}
+\newcommand{\indep}{\mathcal I}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\paperlink}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begingroup\centering
+  {\LARGE\@title\par}\vspace{.7em}
+  {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vspace{.45em}
+  {\normalsize\@date\par}
+  \endgroup\medskip}
+\makeatother
+\title{Online List Coloring of Triangle-Free, Clique-Free,\\
+and Locally Sparse Graphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+  ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+  \and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A triangle-free graph of maximum degree \(d\) has paint number at most
+\((1+o(1))d/\ln d\), uniformly in its order. If every open neighborhood is
+\(q\)-colorable for fixed \(q\), the paint number is \(O_q(d/\ln d)\).
+In particular this answers Question~4.1 of Bradshaw and Zeng for every
+fixed chromatic number. The proof chooses an independent set from each
+offer by controlling a conditional exponential moment in the hard-core
+model. A one-step form of Shearer's lemma turns this control into a
+deterministic response to an adaptive Lister. The same criterion gives
+bounds for graphs with an excluded clique or with few triangles through
+each vertex. For bipartite graphs we give a second proof and determine
+the exact probability with which an adaptive sequence of offers can
+defeat a random-target strategy at one vertex.
+\par\smallskip\noindent\textit{2020 Mathematics Subject Classification.} Primary 05C15, secondary 05D40.\par\noindent\textit{Keywords.} Online list coloring, paint number, hard-core model, Shearer region.\end{abstract}
+
+\section{The painting game}\label{sec:intro}
+In each round Lister announces a new color and offers it to a nonempty
+set of uncolored vertices. Painter assigns it permanently to an
+independent subset of the offer. Each vertex starts with \(k\) tokens
+and spends one whenever it is offered the color. A vertex left uncolored
+after its last offer loses the game for Painter. The \emph{paint number}
+\(\pnt(G)\) is the least \(k\) for which Painter can color the entire graph
+against every sequence of offers. This is the online list coloring game
+of Schauz~\cite{schauz09} and Zhu~\cite{zhu}. Revealing fixed lists one
+color at a time gives \(\chi(G)\le\chi_\ell(G)\le\pnt(G)\).
+
+For triangle-free graphs, Johansson~\cite{johansson} obtained the
+list coloring bound \(O(d/\ln d)\), and Molloy~\cite{molloy} obtained
+leading coefficient one. In the online game, Lister can use the choice
+of an independent set in one component to decide which vertices to
+offer a color in another. Bradshaw and Zeng~\cite[Question~4.1]{bz}
+asked whether even the order \(O_r(d/\ln d)\) holds for paintability
+when the graph is \(r\)-colorable. The following theorem gives both
+the triangle-free coefficient and the fixed-\(r\) bound.
+
+\begin{theorem}\label{th:main}
+Let \(G\) be a finite simple graph of maximum degree at most \(d\).
+\begin{enumerate}
+\item If \(G\) is triangle-free and \(\ln d\ge16\), then
+\begin{equation}\label{eq:tri}
+ \pnt(G)\le \ceil{\frac{d}{\ln d-3\ln\ln d-3}} .
+\end{equation}
+\item If \(G[N(v)]\) is \(q\)-colorable for every vertex \(v\), then
+\(\pnt(G)=O_q(d/\ln d)\) as \(d\to\infty\). In particular
+\(\pnt(G)=O_r(d/\ln d)\) whenever \(\chi(G)\le r\) for fixed \(r\ge2\).
+\end{enumerate}
+Both assertions are uniform in the number of vertices.
+\end{theorem}
+
+The former online bounds in Table~\ref{tab:scope} come from
+Alon--Tarsi orientations, which give upper bounds on the paint number
+by a theorem of Schauz~\cite{schauz10}. For a bipartite graph every
+Eulerian subdigraph has even size. An orientation balanced to within
+one at each vertex therefore gives the bound \(\lceil d/2\rceil+1\).
+On a \(d\)-regular graph the mean outdegree is \(d/2\), so this approach
+already attains its best possible worst-case bound on regular bipartite
+graphs. The improvement in Table~\ref{tab:scope} takes place in the
+painting game itself.
+
+\begin{table}[htbp]
+\centering
+\caption{Upper bounds on the paint number at arbitrary finite order.
+The middle column gives orientation bounds of Bradshaw and Zeng
+\cite[Theorem~1.3 and Sections~2, 4]{bz} or consequences thereof.
+Here \(u=\ln d\), and \(r,s,\eta\) are fixed.}\label{tab:scope}
+\smallskip
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Hypothesis & Orientation bound & This paper\\
+\midrule
+Bipartite & \(\lceil d/2\rceil+1\) & \(\lceil d/(u-2\ln u-\ln 4)\rceil\)\\
+\(\chi(G)\le r\) & \((1-1/(4r+1))d+2\) & \(O_r(d/u)\)\\
+Triangle-free & \(d-(1/4+o(1))u\) & \(\lceil d/(u-3\ln u-3)\rceil\)\\
+\(K_s\)-free, \(s\ge4\) & \(d-\Omega_s(u/\ln u)\) & \(O_s(d\ln u/u)\)\\
+At most \(d^2/f\) triangles per vertex & \(d-\Omega(\ln f)\) & \(O_\eta(d/\ln f)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the last row \(u^{2+\eta}\le f\le d^2\) and \(\eta>0\).
+The middle entry follows by inserting the ordinary coloring theorem of
+Alon, Krivelevich and Sudakov~\cite{aks} into the orientation bound.
+The \(K_s\)-free entry is the consequence stated in~\cite{bz}. The
+more recent offline \(O_s(d/\ln d)\) correspondence coloring bound
+in~\cite{forbidden} gives \(d-\Omega_s(\ln d)\) by the same substitution.
+Molloy's earlier offline \(K_s\)-free bound has the log-log factor that
+appears in our online result. For growing clique number we also prove
+the nonasymptotic bound
+\begin{equation}\label{eq:half-intro}
+ \pnt(G)\le \ceil{\frac d2+
+   \frac{\ln d+2}{\ln(\omega/(\omega-1))}},\qquad
+      d\ge2,\quad \omega=\omega(G)\ge2 .
+\end{equation}
+It gives \(d/2+o(d)\) when \(\omega=o(d/\ln d)\).
+
+\subsection*{Why condition on a single offer?}
+Consider Painter's following rule on a two-leaf star with two tokens.
+Each leaf independently chooses its first or second offer as its
+target and is painted on that offer. The center is painted at its
+first offer with no firing leaf. Prepare one primary star and \(m\)
+disjoint remote stars with the same rule. Offer both primary leaves
+once without their center. If neither fires (event \(A\)), save all
+remote centers by offering them alone, then defeat the primary center
+by offering its two now-forced leaves separately with it. Otherwise
+save the primary center and test each remote star by offering all its
+surviving vertices together. A remote test loses exactly when its two
+targets differ. For \(B=\{\text{no remote center loses}\}\),
+\[
+ \Prb(A)=\tfrac14,\qquad
+ \Prb(B\mid A)=1,\qquad \Prb(B\mid A^c)=2^{-m},\qquad
+ \Prb(A\mid B)=\frac1{1+3\cdot2^{-m}} .
+\]
+Tests may stop at the first loss. Thus the probability of primary loss
+conditional on remote survival approaches one across disjoint components.
+The obstacle is the dependence of later offers on an earlier reply.
+Pegden~\cite{pegden} used an ordered local lemma for games on sequences.
+Here each application of the local lemma ends before Lister moves again.
+
+Section~\ref{sec:transfer} gives the one-step result. In
+Section~\ref{sec:hardcore} the local quantity is a ratio of two
+independence polynomials with positive arguments. Its numerator
+rewards Painter for removing neighbors of a vertex that misses the
+current color. Sections~\ref{sec:classes} and~\ref{sec:clique} estimate
+this ratio for several types of neighborhoods. Section~\ref{sec:star}
+returns to the random-target rule. There the local quantity is the
+exact value of an adaptive game on one star.
+
+\section{A conditional Shearer transfer theorem}\label{sec:transfer}
+A position has a nonnegative vector \(x\), one coordinate for each
+vertex or other obligation that Painter must protect. Violation of
+obligation \(i\) will force its coordinate to be at least one. A bound
+on the sum of the coordinates would charge for every vertex in the
+graph. We use the strict Shearer region so that only the number of
+nearby obligations enters the initial bound.
+
+For a graph \(H\) with vertex set \(V\), let \(\indep(H)\) be its family
+of independent sets, including the empty set. For \(S\subseteq V\)
+define
+\[
+ Q_S(x)=\sum_{J\in\indep(H[S])}(-1)^{|J|}\prod_{j\in J}x_j,\qquad
+ \Sh_H=\{x\in[0,\infty)^V: Q_S(x)>0\ \text{for all }S\subseteq V\}.
+\]
+In particular \(Q_\varnothing=1\). Write \(S-v=S\setminus\{v\}\).
+Separating the independent sets according to whether they contain
+\(v\in S\) gives
+\begin{equation}\label{eq:deletion}
+ Q_S(x)=Q_{S-v}(x)-x_v Q_{S\setminus N_H[v]}(x).
+\end{equation}
+It follows by decreasing coordinates one at a time that \(\Sh_H\) is
+downward closed. Indeed the coefficients of the subtracted coordinate
+in~\eqref{eq:deletion} are positive throughout the initial region and
+are independent of that coordinate.
+
+\begin{theorem}[Conditional one-step transfer]\label{th:cond}
+Let \(x\in\Sh_H\) and let \(Y=(Y_v:v\in V)\) be an integrable
+nonnegative random vector. If for every \(v\)
+\begin{equation}\label{eq:conditional}
+ \E[\,Y_v\mid \sigma(Y_j:j\notin N_H[v])\,]\le x_v
+ \quad\text{almost surely},
+\end{equation}
+then \(\Prb(Y\in\Sh_H)\ge Q_V(x)>0\).
+\end{theorem}
+
+In the static local lemma, Shearer's bound~\cite{shearer} gives the
+probability that all bad events are avoided. Scott and
+Sokal~\cite[Theorem~4.1]{scottsokal} give the corresponding conditional
+ratios for avoidance events. Here a single reply gives real-valued
+risks. They can exceed one on some replies. For two disjoint edges with all four coordinates \(2/3\),
+the full polynomial is \(1/9\) although both edge polynomials are negative.
+The following truncation records precisely when the restriction to an
+induced subgraph belongs to its strict region.
+
+\begin{lemma}\label{le:clip}
+Set \(F_S(y)=Q_S(y)\) if \(Q_T(y)>0\) for every \(T\subseteq S\),
+and \(F_S(y)=0\) otherwise. For \(y\ge0\) one has \(0\le F_S(y)\le1\)
+and, for \(v\in S\) and \(B=S\setminus N_H[v]\),
+\begin{equation}\label{eq:clip}
+ F_S(y)=\max\{0,F_{S-v}(y)-y_vF_B(y)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the positive region, successive deletions in~\eqref{eq:deletion}
+bound \(Q_S\) above by \(Q_\varnothing=1\). If \(S-v\) has a
+nonpositive induced polynomial, both sides of~\eqref{eq:clip} vanish.
+Otherwise hold \(y_{S-v}\) fixed and increase \(y_v\) from zero. Every
+induced polynomial is positive at the start. At the first zero all
+are nonnegative. A zero on \(T\) forces a zero on \(T\cup\{w\}\) for
+every \(w\in S\setminus T\), by applying~\eqref{eq:deletion} at \(w\).
+Hence \(Q_S\) also vanishes there. Since \(Q_S=Q_{S-v}-y_vQ_B\) has
+strictly negative slope, its unique root is exactly this first boundary.
+Beyond the root \(Q_S<0\). This proves the identity on the whole ray.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cond}]
+Write \(P_S=\E F_S(Y)\). The vector on \(B=S\setminus N_H[v]\)
+determines \(F_B(Y)\). Taking expectations in~\eqref{eq:clip} and
+using~\eqref{eq:conditional} therefore gives
+\[
+ P_S\ge P_{S-v}-x_vP_B .
+\]
+We prove simultaneously, by induction on \(|S|\), that
+\(P_S/P_{S-v}\ge Q_S(x)/Q_{S-v}(x)>0\) for every \(v\in S\).
+The empty-set values are both one. Add the vertices of
+\((S-v)\setminus B\) to \(B\) in any order. Multiplication of the
+ratios for these smaller sets yields
+\(P_{S-v}/P_B\ge Q_{S-v}(x)/Q_B(x)\), including equality for an empty
+product. Dividing the preceding inequality by \(P_{S-v}>0\) gives
+\[
+ \frac{P_S}{P_{S-v}}\ge 1-x_v\frac{P_B}{P_{S-v}}
+ \ge 1-x_v\frac{Q_B(x)}{Q_{S-v}(x)}
+ =\frac{Q_S(x)}{Q_{S-v}(x)} .
+\]
+The ratios now telescope up to \(V\). Since
+\(F_V(Y)\le\ind_{\{Y\in\Sh_H\}}\), the resulting lower bound
+\(P_V\ge Q_V(x)\) proves the theorem.
+\end{proof}
+
+\begin{corollary}[Adaptive play]\label{cor:game}
+Suppose that at each position and each legal offer there is a
+distribution on legal replies, with provisional next risks \(Y\)
+satisfying~\eqref{eq:conditional}. If the true next risks are at most
+\(Y\) coordinatewise, Painter can keep the risk vector in \(\Sh_H\)
+at every move from an initial state in \(\Sh_H\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:cond} gives at least one legal reply with all provisional
+risks in the region. Downward closure puts the actual risks there.
+Choose one such reply for each reachable history and current offer.
+The singleton inequalities \(1-x_v>0\) preclude a failed obligation,
+and each move spends a token, so at most \(k|V(G)|\) moves are needed
+in the \(k\)-token game.
+\end{proof}
+
+Condition~\eqref{eq:conditional} includes the case in which \(Y_v\)
+is a function of private independent coins, \(\E Y_v\le x_v\), and
+two coordinates using a common coin are adjacent in \(H\).
+Then the coins seen at \(v\) are independent of the entire family
+seen outside \(N_H[v]\). Harvey, Srivastava and
+Vondr\'ak~\cite[Section~4.1]{hsv} round independent variables inside
+the Shearer region in the static variable model. The conditional
+form permits the long-range correlations of the hard-core measure.
+
+\begin{lemma}[A uniform initial bound]\label{le:init}
+If \(H\) has maximum degree at most \(D\) and
+\(0\le x_v\le1/[4(D+1)]\) for every \(v\), then \(x\in\Sh_H\).
+\end{lemma}
+\begin{proof}
+Put \(b=1/[2(D+1)]\). Induct on \(|S|\) to show that each ratio
+\(Q_S/Q_{S-v}\) is at least \(1-b\). Removing at most \(D\)
+neighbors from \(S-v\) bounds \(Q_{S\setminus N_H[v]}/Q_{S-v}\)
+above by \((1-b)^{-D}\) by the smaller-set ratios. Since
+\((1-b)^D\ge1-Db\ge1/2\), substitution in~\eqref{eq:deletion} gives
+\(Q_S/Q_{S-v}\ge1-2x_v\ge1-b\). The induction begins at the empty set.
+\end{proof}
+
+\section{Hard-core sampling on the current offer}\label{sec:hardcore}
+Fix a position, and let \(S\) be the set Lister offers. For any finite
+graph \(J\) put \(Z_J(t)=\sum_{A\in\indep(J)}t^{|A|}\).
+At fugacity \(\lambda>0\), take the reference probability of the reply
+\(I\in\indep(G[S])\) to be \(\lambda^{|I|}/Z_{G[S]}(\lambda)\).
+For an offered \(v\), condition on the whole set \(E=I\setminus N_G[v]\).
+Delete from \(S\cap N_G(v)\) every vertex with a neighbor in \(E\),
+and call the graph induced by the remaining vertices \(J\).
+An extension inside \(N_G[v]\) either consists of \(v\) alone, of
+weight \(\lambda\), or is an independent set of \(J\). Consequently
+\begin{equation}\label{eq:moment}
+ \E\!\left[\ind_{\{v\notin I\}}e^{-\theta|N_G(v)\cap I|}
+              \,\middle|\,I\setminus N_G[v]\right]
+ =\frac{Z_J(\lambda e^{-\theta})}{\lambda+Z_J(\lambda)} .
+\end{equation}
+This identity holds for each exterior configuration of positive
+probability. The available graph \(J\) can be empty.
+
+\begin{proposition}[One-offer criterion]\label{pr:gibbs}
+Suppose \(d\ge2\), \(\Delta(G)\le d\), and for some
+\(\theta,\lambda>0\) and \(0<M<1\),
+\begin{equation}\label{eq:criterion}
+ \frac{Z_J(\lambda e^{-\theta})}{\lambda+Z_J(\lambda)}\le M
+ \quad\text{for every induced }J\subseteq G[N_G(v)],\ v\in V(G).
+\end{equation}
+Then \(G\) is \(k\)-paintable whenever
+\begin{equation}\label{eq:init}
+ e^{\theta d}M^k\le \frac{1}{4(d^2+1)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write \(D_v\) for the number of uncolored neighbors of \(v\) before
+the present move and \(h_v\) for its remaining tokens. Give an
+uncolored vertex risk \(x_v=e^{\theta D_v}M^{h_v}\), and give a colored
+vertex risk zero. Spending a token multiplies the risk by \(1/M\).
+Each neighbor colored on that offer compensates by a factor
+\(e^{-\theta}\). This gives the provisional risks
+\[
+ Y_v=
+ \begin{cases}
+  x_v M^{-1}\ind_{\{v\notin I\}}e^{-\theta|N_G(v)\cap I|},&v\in S,\\
+  x_v,&v\notin S .
+ \end{cases}
+\]
+The first line is the true next risk, and the second can only
+overestimate it. Put \(H=G^2\), joining distinct vertices at distance
+at most two in \(G\). For \(j\notin N_H[v]\) the closed neighborhoods
+of \(j\) and \(v\) in \(G\) are disjoint. All such \(Y_j\) are therefore
+jointly measurable from \(I\setminus N_G[v]\). By~\eqref{eq:moment}
+and~\eqref{eq:criterion}, the conditional mean of \(Y_v\) given that
+exterior is at most \(x_v\), and conditioning further down gives
+\eqref{eq:conditional}. Since \(\Delta(H)\le d+d(d-1)=d^2\),
+Lemma~\ref{le:init} initializes Corollary~\ref{cor:game}
+under~\eqref{eq:init}. An uncolored vertex with \(h_v=0\) would have
+risk \(e^{\theta D_v}\ge1\).
+\end{proof}
+
+The local-occupancy method of Davies, Kang, Pirot and
+Sereni~\cite{dkps} also uses information about independent sets after
+an exterior configuration is fixed. Here the quantity to bound is the
+entire miss moment~\eqref{eq:moment}. Its drift pays for tokens yet to
+be spent on vertices that survive the present offer.
+
+\subsection{The triangle-free constant}
+\begin{proof}[Proof of Theorem~\ref{th:main}(1)]
+Every available neighborhood is edgeless. With \(z=|V(J)|\), the
+right-hand side of~\eqref{eq:moment} becomes
+\begin{equation}\label{eq:edgeless}
+ \frac{(1+\lambda e^{-\theta})^z}{\lambda+(1+\lambda)^z}
+   =\frac{x^a}{1+\lambda x},\quad
+ x=(1+\lambda)^{-z},\quad
+ a=1-\frac{\ln(1+\lambda e^{-\theta})}{\ln(1+\lambda)} .
+\end{equation}
+When \(0<a<\lambda/(1+\lambda)\), differentiation puts the maximum
+over \(0\le x\le1\) at \(x=a/[\lambda(1-a)]\). Calling this maximum
+\(M\), we have \(0<M<1\) and
+\begin{equation}\label{eq:gain}
+ -\ln M=a\ln(\lambda/a)-(1-a)\ln(1-a).
+\end{equation}
+
+Set \(u=\ln d\), \(L=u-3\ln u\), \(\theta=u^2/d\) and \(\lambda=1/u\).
+The choice \(\theta d=u^2\) leaves room for the cost of the
+degree-\(d^2\) dependency graph, while \(\ln(\lambda/\theta)=L\).
+For \(u\ge16\) one has \(e^u\ge u^4\), by monotonicity of \(e^u/u^4\),
+so \(\theta\le u^{-2}\). Integration gives
+\begin{equation}\label{eq:a}
+ a=\frac{1}{\ln(1+\lambda)}
+       \int_0^\theta\frac{\lambda e^{-t}}{1+\lambda e^{-t}}\,dt ,
+ \qquad
+ 1-\frac1u-\frac1{u^2}\le
+ \frac{e^{-\theta}}{1+\lambda}\le\frac a\theta\le1 .
+\end{equation}
+The upper bound uses \(\ln(1+\lambda)\ge\lambda/(1+\lambda)\), and
+the lower bound uses \(\ln(1+\lambda)\le\lambda\).
+In particular \(a\le u^{-2}<1/(u+1)\), so~\eqref{eq:gain} applies.
+Since \(0<L\le u-1\) and
+\((u-1)(u^{-1}+u^{-2})<1\),
+\[
+ \frac{-\ln M}{\theta}\ge\frac a\theta\ln(\lambda/a)
+ \ge (1-u^{-1}-u^{-2})L\ge L-1 .
+\]
+For \(u\ge16\) the denominator \(L-3\) is positive and increasing.
+With \(k=\lceil d/(L-3)\rceil\) the logarithm of the initial risk
+is at most
+\[
+ u^2-\frac{u^2(L-1)}{L-3}
+ =-\frac{2u^2}{L-3}\le-2u-6
+ \le-\ln\bigl(4(d^2+1)\bigr).
+\]
+Here \(u^2/(u-c)\ge u+c\) with \(c=3\ln u+3\).
+Proposition~\ref{pr:gibbs} proves~\eqref{eq:tri}.
+\end{proof}
+
+The loss of \(3\ln\ln d\) in this calculation can be read directly
+from the optimizer. As \(u\to\infty\), \eqref{eq:a} gives
+\[
+ \frac a\theta=\frac{\lambda}{(1+\lambda)\ln(1+\lambda)}
+ (1+O(\theta))
+ =1-\frac{1}{2u}+O(u^{-2}+\theta).
+\]
+Inserting this in~\eqref{eq:gain} gives
+\(-\ln M/\theta=u-3\ln u+1/2+o(1)\). With the token count
+in~\eqref{eq:tri}, the log initial risk is
+\(-(7/2+o(1))\ln d\). Optimality of the leading coefficient for the
+paint number remains open.
+
+\section{Local colorings, excluded cliques, and sparse neighborhoods}\label{sec:classes}
+For the first two classes a common counting argument suffices.
+At fugacity one write \(Z=|\indep(J)|\). Conditional on the exterior,
+\(v\) receives the current color with probability \(1/(1+Z)\). On a
+miss, the colored neighbors form a uniform independent set of \(J\).
+Thus a neighborhood with few independent sets gives a direct chance
+of coloring \(v\), and one with many independent sets is favorable if
+a typical set removes many of its neighbors.
+
+\begin{lemma}\label{le:count}
+Put \(z=\ln|\indep(J)|\). Each assertion below holds for all sufficiently
+large \(z\), with its indicated parameter fixed. Among the independent
+sets of \(J\), all but at most \(e^{z/2}\) have size at least
+\begin{enumerate}
+\item \(c_q z\) if \(J\) is \(q\)-colorable,
+\item \(c_s z/\ln z\) if \(J\) is \(K_{s-1}\)-free, \(s\ge4\).
+\end{enumerate}
+Here \(c_q,c_s>0\) may depend only on the subscript.
+\end{lemma}
+
+\begin{proof}
+Let \(m=|V(J)|\). The subsets of a maximum independent set give
+\(\alpha(J)\le z/\ln2\), and \(m\ge z/\ln2\).
+In the first case a largest color class gives \(m\le qz/\ln2\).
+For \(1\le t\le m/2\), the number of subsets of size at most \(t\)
+is at most \((em/t)^t\), as follows by evaluating \((1+t/m)^m\)
+and retaining the first \(t+1\) terms. Taking \(t=\lfloor c_qz\rfloor\)
+with \(c_q\ln(2eq/(c_q\ln2))<1/2\) proves the first assertion.
+
+In the second case the elementary Ramsey bound
+\(R(a,b)\le\binom{a+b-2}{a-1}\) follows from
+\(R(a,b)\le R(a-1,b)+R(a,b-1)\), by splitting at one vertex, and
+\(R(a,1)=R(1,b)=1\). Taking
+\(a=s-1,\ b=\alpha(J)+1\) yields
+\(m\le C_s(1+z)^{s-2}\). There are at most \((m+1)^t\) subsets of
+size at most \(t\), by encoding their elements in increasing order
+and padding the word to length \(t\). For
+\(t=\lfloor c_sz/\ln z\rfloor\), choosing \(c_s\) sufficiently small
+gives \(t\ln(m+1)\le z/2\).
+\end{proof}
+
+\begin{theorem}\label{th:kr}
+For fixed \(s\ge4\), every finite \(K_s\)-free graph of maximum degree
+at most \(d\) satisfies \(\pnt(G)=O_s(d\ln\ln d/\ln d)\) as \(d\to\infty\).
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}(2) and Theorem~\ref{th:kr}]
+Set \(\theta=d^{-1/2}\), \(\lambda=1\). Write \(\ell=c\ln d\)
+in the locally \(q\)-colorable case and
+\(\ell=c\ln d/\ln\ln d\) in the \(K_s\)-free case. An induced
+neighborhood inherits the \(q\)-coloring in the first case and
+excludes \(K_{s-1}\) in the second. The constant \(c>0\) below
+depends only on \(q\) or \(s\), as appropriate.
+
+If \(Z\le d^{1/4}\), the deficit from one in~\eqref{eq:moment}
+is at least \(1/(1+d^{1/4})\), which exceeds \(\theta\ell\) for
+large \(d\). If \(Z>d^{1/4}\), then \(z>(\ln d)/4\), and Lemma~\ref{le:count}
+shows, upon choosing \(c\) sufficiently small, that at least a
+\(1-Z^{-1/2}\) fraction of the independent sets of \(J\) have size
+at least \(\ell\). Here \(z/\ln z\) increases for \(z>e\). The deficit is at least
+\[
+ \frac Z{1+Z}(1-Z^{-1/2})(1-e^{-\theta\ell})
+ \ \ge\ \tfrac18\theta\ell
+\]
+for large \(d\), since \(\theta\ell=o(1)\). Thus
+\(M=1-\theta\ell/8\) suffices. Taking \(k=\lceil16d/\ell\rceil\)
+gives \(e^{\theta d}M^k\le e^{-\sqrt d}\), as needed in~\eqref{eq:init}.
+In an \(r\)-coloring the neighbors of a vertex use at most the
+\(r-1\) colors other than its own. This proves the stated answer
+to Bradshaw and Zeng's question.
+\end{proof}
+
+\begin{theorem}[Quantified local sparsity]\label{th:sparse}
+Fix \(\eta>0\). Suppose \(\Delta(G)\le d\), every vertex belongs to
+at most \(d^2/f\) triangles, and \((\ln d)^{2+\eta}\le f\le d^2\).
+Then \(\pnt(G)=O_\eta(d/\ln f)\) as \(d\to\infty\), uniformly in \(f\)
+and in the order of \(G\).
+\end{theorem}
+
+\begin{proof}
+Write \(a=1/(2+\eta)\), \(b=(1/2-a)/2>0\), and take
+\(\lambda=\sqrt f/(8d)\le1/8\), \(\theta=f^a/d\le1\). Each edge in
+a neighborhood gives a triangle at its center, so an available graph
+\(J\) with \(m\) vertices has \(e_J\le d^2/f\) edges.
+If \(m\lambda\le b\ln f\), then \(Z_J(\lambda)\le e^{m\lambda}\le f^b\).
+The conditional probability of coloring \(v\) is at least
+\(\lambda/(2f^b)\). Its ratio to \(\theta\ln f\) is at least
+\(f^b/(16\ln f)\), which tends uniformly to infinity.
+
+Suppose \(m\lambda>b\ln f\). For
+\(\lambda e^{-\theta}\le t\le\lambda\), take a Bernoulli sample
+with inclusion probability \(p=t/(1+t)\). Conditioning the sample to
+span no edge gives exactly the hard-core distribution at \(t\).
+Conditional on including \(w\), the chance of spanning an edge is at
+most \(e_Jp^2+\deg_J(w)p\), by a union bound. Hence the probability of
+including \(w\) and spanning no edge is at least
+\(p(1-e_Jp^2-\deg_J(w)p)\). Dividing the actual joint probability by
+the probability of spanning no edge can only increase it. Summing over
+\(w\) gives
+\begin{equation}\label{eq:sparsemean}
+ \E_t |I|\ge (1-e_Jp^2)mp-2e_Jp^2 .
+\end{equation}
+Now \(e_Jp^2\le1/64\) and \(p\ge\lambda/4\). Thus
+\(\E_t|I|\ge c_\eta\ln f\) uniformly on the integration interval for
+large \(d\). Since \(tZ'_J(t)/Z_J(t)=\E_t|I|\), integration yields
+\[
+ \frac{Z_J(\lambda e^{-\theta})}{Z_J(\lambda)}
+ \le \exp(-c_\eta\theta\ln f).
+\]
+This ratio bounds~\eqref{eq:moment} from above. Since
+\(\theta\ln f\le2d^{2a-1}\ln d=o(1)\), both cases admit
+\(M=1-c'_\eta\theta\ln f\). Choose \(k=\lceil C_\eta d/\ln f\rceil\)
+with \(C_\eta c'_\eta\ge5\). Then \(e^{\theta d}M^k\le e^{-4\theta d}
+\le d^{-4}\), since \(\theta d=f^a\ge\ln d\). This gives~\eqref{eq:init}.
+\end{proof}
+
+\section{A half-degree bound in terms of the clique number}\label{sec:clique}
+A large fugacity allows a different use of~\eqref{eq:moment}. In an
+available neighborhood containing a nonedge, sets of size at least
+two outweigh the empty set and the singletons. In a complete available
+neighborhood, the chance of choosing the center itself depends on the
+size of a clique through that center. Choosing the exponent so that
+these two estimates agree gives the coefficient \(1/2\).
+
+\begin{theorem}[Large-fugacity clique bound]\label{th:clique}
+If \(G\) has maximum degree \(d\ge2\) and clique number
+\(\omega\ge2\), then
+\[
+ \pnt(G)\le
+ \ceil{\frac d2+\frac{\ln d+2}{\ln(\omega/(\omega-1))}}
+ \le \ceil{\frac d2+\omega(\ln d+2)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Take \(\lambda=\max\{4d^4,16d^3\}\). Set \(q=(\omega-1)/\omega\), \(\theta=-\ln q\), and
+\(\delta=(d+1)/\lambda\). Let \(m=|V(J)|\le d\). If \(J\) contains
+a nonedge, then \(Z_J(\lambda)\ge\lambda^2\). Independent sets of
+size at least two contribute at most \(q^2\) times their weight to the
+numerator of~\eqref{eq:moment}. The remaining sets have total weight
+\(1+m\lambda\). The moment is therefore at most
+\[
+ q^2+\frac{1+d\lambda}{\lambda+\lambda^2}\le q^2+\delta .
+\]
+If \(J\) is complete, including \(m=0\), then \(m+1\le\omega\).
+Now the exact moment is
+\[
+ \frac{1+m\lambda q}{1+(m+1)\lambda}
+ \le\frac{m}{m+1}q+\frac{1}{\lambda}\le q^2+\delta .
+\]
+It remains to initialize \(M=q^2+\delta\). We have
+\(1-q^2\ge1/\omega\ge1/(d+1)>\delta\), so \(M<1\).
+Also \(q\ge1/2\), whence \(\ln M\le-2\theta+4\delta\).
+
+Write \(K=d/2+(\ln d+2)/\theta\). Since
+\(\theta=-\ln(1-1/\omega)\ge1/\omega\) and \(\ln d\le d-1\),
+\[
+ K\le d/2+(d+1)^2\le 5d^2/2,\qquad
+ \delta\le 3/(32d^2).
+\]
+Thus \(4\delta K\le15/16\) for every \(d\ge2\). With \(k=\lceil K\rceil\)
+we obtain
+\[
+ \theta d+k\ln M\le\theta d-2\theta K+4\delta K
+ \le-2\ln d-4+15/16<-\ln\bigl(4(d^2+1)\bigr),
+\]
+where \(4(d^2+1)\le5d^2\). This proves~\eqref{eq:init}, and
+\(\theta\ge1/\omega\) gives the second ceiling.
+\end{proof}
+
+\begin{remark}\label{rem:maximum}
+There is also a direct maximum-set version. Sample uniformly from the
+maximum independent sets of the finite offer. Fix an exterior that
+occurs. Replacing its interior by a larger available set would enlarge
+the global independent set. Conversely, every largest available interior
+gives the same global size, so all these completions are equally likely. If \(J\)
+contains a nonedge, every completion omits \(v\) and uses at least two
+neighbors. If \(J\) is complete, the \(m+1\) singleton completions
+give moment \(qm/(m+1)\). Thus \(M=q^2\) works exactly in the proof
+of Proposition~\ref{pr:gibbs}. This gives the slightly smaller bound
+\(\lceil d/2+\ln(2\sqrt{d^2+1})/\theta\rceil\).
+\end{remark}
+
+\section{An exact adaptive game on a star}\label{sec:star}
+For a bipartite graph \(G=(A,B;E)\), give each \(a\in A\) a private
+uniform target in \(\{1,\ldots,k\}\). It fires and is painted on its
+target offer. Paint every offered \(b\in B\) with no firing neighbor.
+On a single star with center in \(B\), offering all surviving vertices
+together defeats the center exactly when the leaf targets occupy
+all \(k\) slots. Lister could instead query leaves while withholding
+the center, then schedule its marks after observing which leaves are
+still available. The next result shows that these additional choices
+do not increase the largest loss probability for one center.
+
+\begin{theorem}[Adaptive star value]\label{th:star}
+For a star with \(m\) target leaves and a center with \(k\ge1\)
+tokens, the supremum over all adaptive Listers of the probability
+that the center loses is
+\begin{equation}\label{eq:coupon}
+ p(k,m)=k^{-m}\sum_{j=0}^k(-1)^j\binom{k}{j}(k-j)^m .
+\end{equation}
+In particular it is zero for \(m<k\), with \(0^0=1\) in the formula.
+\end{theorem}
+
+\begin{proof}
+Simultaneous offers attain the right-hand side by inclusion--exclusion
+on the missing targets. For the upper bound, fix a deterministic
+Lister. Number the center's marks \(1,\ldots,k\) in the order in which
+they occur. A leaf queried at center mark \(j\) should record the
+label \(j\). A query without the center has no such label, but it
+still uses one of the leaf's possible targets. We represent this
+query by an additional vector in the same \(k\)-dimensional space.
+
+For each leaf take a copy of \(\mathbb R^k\) with basis
+\(e_1,\ldots,e_k\). A query at center mark \(j\) uses \(e_j\).
+Preallocate \(k\) further vectors and use a fresh one on each query
+of that leaf without the center. Choose them so that any at most
+\(k\) distinct vectors in the enlarged family are independent. Each
+new vector need only avoid the spans of the finitely many subsets
+of size at most \(k-1\) chosen so far. All queries of a single
+leaf along one play thus use independent vectors.
+
+Regard play as a decision tree. The offer is fixed before any of
+its replies are inspected, so replies of offered leaves can be read
+in a fixed order within the round. Once the center's outcome is
+settled, finish by querying each remaining leaf without the center
+until it fires. Every target assignment determines one terminal
+path, and the path identifies the assignment by the number of
+queries up to each firing. Associate to a path the tensor product,
+in leaf order, of its firing vectors.
+
+We claim that all \(k^m\) terminal tensors are linearly independent.
+At any node, quotient each living leaf's space by the span of its
+earlier unsuccessful query vectors. A leaf that has fired keeps
+the line of its firing vector in its quotient at the time of the
+hit. Interpret the descendant path tensors in the resulting tensor
+product. A terminal tensor is nonzero. At a query let \(x\) be the
+current vector in the factor \(W\) of the queried leaf. The query
+independence above gives \(x\ne0\). In a relation among descendant
+tensors, project \(W\) onto \(W/\mathbb R x\). All terms from the
+hit branch vanish, while the remaining terms become exactly the
+miss-branch tensors in their new factors. By induction their
+coefficients vanish. The hit-branch tensors are independent by the
+same induction, as tensoring the inclusion \(\mathbb R x\subseteq W\)
+with the other factors is injective. At a last possible query only
+the hit branch occurs. This proves the claim at the root.
+
+On any loss path each \(e_j\) occurs as a firing vector of some
+leaf, since every center mark was blocked. Expanding the other
+factors in the basis gives only basis words that contain every
+label. The dimension spanned by these words is the number of
+surjections from the \(m\) leaves onto \(\{1,\ldots,k\}\). The
+independent loss tensors lie in this space. Dividing its dimension
+by \(k^m\) proves the upper bound. Conditioning on Lister's private
+randomness extends it to randomized Listers.
+\end{proof}
+
+\begin{corollary}[Bipartite graphs]\label{cor:bip}
+If \(G\) is bipartite of maximum degree at most \(d\), it is
+\(k\)-paintable whenever \(p(k,d)\le1/[4(d(d-1)+1)]\).
+In particular, for all sufficiently large \(d\),
+\[
+ \pnt(G)\le \ceil{\frac{d}{\ln d-2\ln\ln d-\ln 4}} .
+\]
+\end{corollary}
+
+\begin{proof}
+For each \(b\in B\) use its isolated star as a finite game. Its state
+records the remaining center tokens and the remaining target range
+of each living leaf. Let \(x_b\) be the maximum probability of
+eventual center loss, with values zero at success and one at loss.
+A local move may query leaves without querying the center.
+Unchanged states from empty local offers are idle. All other moves
+consume a token, so the value exists by backward induction. A leaf
+with \(h\) possible targets remaining fires with probability \(1/h\)
+on its next query. Independent fresh coins with these probabilities
+give the reference move at any state, including one reached after a
+deterministic choice. Equivalently, in random-target play each fixed
+transcript imposes separate prefix exclusions on the unfired targets.
+
+On a real offer the projected offer at \(b\) is legal or idle. The
+expected next star value \(Y_b\) is at most \(x_b\) by the Bellman
+recursion. Join two centers in \(H\) if they share a leaf. The coins
+used at \(b\) are independent of all coins used by its nonneighbors
+together. Hence~\eqref{eq:conditional} holds. We have
+\(\Delta(H)\le d(d-1)\), and Theorem~\ref{th:star} gives initial risk
+\(p(k,\deg b)\le p(k,d)\), by adding independent coupons. A leaf on
+its last token fires with certainty in every supported move. Thus
+Corollary~\ref{cor:game} and Lemma~\ref{le:init} prove the finite
+criterion.
+
+For \(k\ge2\), placing \(d\) independent coupons uniformly into
+\(k\) bins gives
+\begin{equation}\label{eq:empty-bins}
+ p(k,d)\le [1-(1-1/k)^d]^k\le \exp[-k(1-1/k)^d].
+\end{equation}
+For \(d<k\) the left side is zero. For \(d\ge k\), reroute every coupon in a specified
+bin \(j\) independently and uniformly to another bin. This realizes
+conditioning on \(j\) being empty and preserves each occupancy
+already present elsewhere. Hence conditioning on specified other bins
+being occupied can only increase the conditional chance that \(j\)
+is empty, by Bayes' rule. Multiplying the complementary bounds for
+successive bins gives~\eqref{eq:empty-bins}. For the stated \(k\),
+\(d/k=\ln d-2\ln\ln d-\ln4+o(1)\) and \(d/k^2=o(1)\).
+Thus \(k(1-1/k)^d=(4+o(1))\ln d\), giving \(p(k,d)\le d^{-4+o(1)}\).
+\end{proof}
+
+\section{Correspondence offers and the limits of the bounds}\label{sec:limits}
+\subsection*{One token per vertex per round}
+In the DP-painting game of Kim, Kostochka, Li and Zhu~\cite{dp},
+Lister presents \(g(v)\) tokens at each vertex on a move and specifies
+a correspondence cover. Tokens over a vertex form a clique, and
+the conflicts between the tokens over adjacent vertices form a
+matching. Painter chooses an independent set of tokens and colors
+the corresponding vertices. The parameter \(\ddp(G)\) allows
+arbitrary admissible values of \(g(v)\) within the remaining budget.
+
+\begin{proposition}\label{pr:dp}
+If Lister is restricted to \(g(v)\in\{0,1\}\) on each move, the least
+uniform budget for the correspondence game equals \(\pnt(G)\) for
+every finite graph \(G\).
+\end{proposition}
+\begin{proof}
+Identify each offered token with its vertex. On \(S=\{v:g(v)=1\}\)
+the conflict graph is a spanning subgraph of \(G[S]\). Every reply
+of an ordinary painting strategy is therefore legal for every such
+cover and spends precisely the same tokens. Conversely, Lister may
+put in every conflict of \(G[S]\) on every offer, realizing ordinary
+painting exactly.
+\end{proof}
+
+All the bounds above hold in this restricted game, even for
+history-dependent covers. One can also sample on the revealed conflict
+graph itself. Its neighbors painted on this move are among the neighbors
+removed in \(G\), and its neighborhoods inherit each local hypothesis
+used in~\eqref{eq:criterion}. The same graph \(G^2\) therefore suffices
+in the conditional argument. For larger token batches several mutually
+exclusive tokens may be spent at one vertex on a single move.
+For that game Bradshaw and Zeng~\cite[Theorem~1.4]{bz} give the separate bound \(\ddp(G)\le d-\Omega_r(\sqrt{d\ln d})\) at fixed chromatic number. The strategy comparison above requires the one-token restriction.
+Bernshteyn's Johansson--Molloy theorem~\cite{bernshteyn} concerns
+offline correspondence coloring.
+
+\subsection*{Two counterexamples}
+Theorem~\ref{th:star} concerns one center. Take \(K_{2,2}\) with
+target leaves on one side and centers \(b,c\) on the other, all
+with two tokens. Offer both leaves with \(b\). If their targets differ,
+the remaining leaf blocks \(b\)'s second mark. If both targets are
+two, \(b\) has been colored, and the two forced leaves can block \(c\)
+on separate offers. If both targets are one, both centers can be
+saved. This adaptive schedule loses a center on three of the four
+target assignments. Offering all surviving vertices together loses
+one on only two. The example explains why the star values must be
+rounded jointly.
+
+Uniform singleton marginals would also overlook dependence within
+an offer. In the uniform independent set of the four-vertex path,
+the last vertex is occupied with probability \(3/8\), and with
+probability \(1/3\) conditional on the first being occupied.
+Distributions with vertexwise inclusion bounds are studied, for
+example, by Martinsson and Steiner~\cite{martinsson}. The proof of
+Proposition~\ref{pr:gibbs} uses the exterior conditional identity
+\eqref{eq:moment}.
+
+\subsection*{Lower bounds and open questions}
+The order \(d/\ln d\) for triangle-free graphs is necessary already
+for ordinary coloring. For completeness, fix \(0<\varepsilon<1/4\),
+take \(n=d^5\) for integral \(d\), and choose each edge independently
+with probability \(p=(1-\varepsilon)d/n\). The expected number of
+triangles is \(O(d^3)\). A vertex degree has mean at most
+\((1-\varepsilon)d\) and variance at most \(d\), so the expected fraction
+of vertices of degree greater than \(d\) is at most \(1/(\varepsilon^2d)\).
+With probability tending to one these defects can be
+removed by deleting \(o(n)\) vertices. Put
+\(t=\lceil 2(1+\varepsilon)n\ln d/((1-\varepsilon)d)\rceil\).
+The expected number of independent \(t\)-sets is at most
+\[
+ \exp\{t\ln(en/t)-pt(t-1)/2\}=o(1),
+\]
+since \(\ln(en/t)\le\ln d\) and
+\(p(t-1)/2=(1+\varepsilon)\ln d+o(1)\). After the deletions the
+chromatic number is at least \((1-o(1))n/t\). Letting \(\varepsilon\)
+decrease gives triangle-free examples with
+\(\pnt(G)\ge(1/2-o(1))d/\ln d\). Closing the factor of two in the
+leading constant is open.
+
+The bipartite gap is wider. Duraj, Gutowski and Kozik~\cite{duraj}
+proved \(\pnt(K_{d,d})=\log_2 d+O(1)\). A recent construction of
+J.~Yu and G.~Yu~\cite{yu} gives bipartite graphs whose \emph{list}
+chromatic number is at least
+\((1/32-o(1))(\ln d)^2/(\ln\ln d)^3\), hence the same lower bound
+for their paint number. It would be interesting even to reduce the
+leading coefficient in Corollary~\ref{cor:bip} below one. The offline
+bipartite coefficient is already smaller~\cite{bms}.
+
+For fixed \(s\ge4\), can the log-log factor in
+Theorem~\ref{th:kr} be removed in the online game? In our proof it
+arises in counting small subsets of a \(K_{s-1}\)-free neighborhood.
+For local sparsity it is natural to ask for \(O(d/\ln f)\) below the
+range of Theorem~\ref{th:sparse}. A qualitative \(o(d^2)\) bound on
+triangles per vertex is compatible with a paint number much larger than \(d\ln\ln d/\ln d\). A clique of order \(\lfloor d/\sqrt{\ln d}\rfloor\) disjoint from a
+degree-\(d\) star already requires that many colors.
+
+\subsection*{Finite calculations}
+The proofs above are analytic. The accompanying calculations compare
+the star formula with a separate game-tree recursion, allowing all
+simultaneous leaf queries with or without the center. With three
+tokens and six leaves both counts give \(540\) losing assignments
+out of \(729\). Finite distributions also test the positive-part
+deletion identity, including points on the boundary. Integer powers
+and rational enclosures check the ceiling and initialization in
+Theorem~\ref{th:clique} for every \(2\le d\le64\) and \(2\le\omega\le d+1\).
+Rational enclosures of the continuous maximum in~\eqref{eq:gain} give
+separate checks at six degrees starting at \(d=8{,}886{,}111\).
+The uniform ranges in the theorems follow from their inequalities.
+
+\subsection*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the online
+list coloring problems, directed the proof strategy, and take responsibility
+for the content of the paper. AI assistants (Codex and Antigravity)
+contributed to proof exploration, verification scripting, and manuscript
+drafting.
+
+\begin{thebibliography}{99}
+\bibitem{aks}
+N. Alon, M. Krivelevich and B. Sudakov.
+\paperlink{10.1006/jctb.1999.1910}{Coloring graphs with sparse neighborhoods}.
+\emph{J. Combin. Theory Ser. B} \textbf{77} (1999), no.~1, 73--82.
+
+\bibitem{bernshteyn}
+A. Bernshteyn.
+\paperlink{10.1002/rsa.20811}{The Johansson--Molloy theorem for DP-coloring}.
+\emph{Random Structures Algorithms} \textbf{54} (2019), no.~4, 653--664.
+
+\bibitem{bms}
+P. Bradshaw, B. Mohar and L. Stacho.
+Bipartite graphs are \((\frac45-\varepsilon)\frac{\Delta}{\log\Delta}\)-choosable.
+\arxivref{2409.01513} (2024).
+
+\bibitem{bz}
+P. Bradshaw and J. A. Zeng.
+\paperlink{10.1016/j.disc.2025.114558}{Paintability of \(r\)-chromatic graphs}.
+\emph{Discrete Math.} \textbf{348} (2025), no.~10, 114558.
+\arxivref{2403.11888v4}.
+
+\bibitem{dkps}
+E. Davies, R. J. Kang, F. Pirot and J.-S. Sereni.
+Graph structure via local occupancy. \arxivref{2003.14361v2}
+(2020, revised 2026).
+
+\bibitem{duraj}
+L. Duraj, G. Gutowski and J. Kozik.
+\paperlink{10.37236/5723}{Chip games and paintability}.
+\emph{Electron. J. Combin.} \textbf{23} (2016), no.~3, P3.3.
+
+\bibitem{hsv}
+N. J. A. Harvey, P. Srivastava and J. Vondr\'ak.
+\paperlink{10.1137/1.9781611975031.102}{Computing the independence polynomial:
+from the tree threshold down to the roots}. In \emph{Proceedings of the
+Twenty-Ninth Annual ACM--SIAM Symposium on Discrete Algorithms},
+SIAM, 2018, 1557--1576.
+
+\bibitem{johansson}
+A. Johansson. Asymptotic choice number for triangle free graphs.
+Unpublished manuscript, 1996.
+
+\bibitem{dp}
+S.-J. Kim, A. Kostochka, X. Li and X. Zhu.
+\paperlink{10.1016/j.dam.2020.06.009}{On-line DP-coloring of graphs}.
+\emph{Discrete Appl. Math.} \textbf{285} (2020), 443--453.
+
+\bibitem{martinsson}
+A. Martinsson and R. Steiner.
+\paperlink{10.1017/fms.2025.10112}{Random independent sets in triangle-free graphs}.
+\emph{Forum Math. Sigma} \textbf{13} (2025), e156, 1--19.
+
+\bibitem{molloy}
+M. Molloy.
+\paperlink{10.1016/j.jctb.2018.06.007}{The list chromatic number of graphs with small clique number}.
+\emph{J. Combin. Theory Ser. B} \textbf{134} (2019), 264--284.
+
+\bibitem{forbidden}
+OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Correspondence-Coloring-Graphs-with-a-Forbidden-Clique-October-5-2026}{Correspondence coloring graphs with a forbidden clique}.
+Preprint, October 5, 2026.
+
+\bibitem{pegden}
+W. Pegden.
+\paperlink{10.1002/rsa.20354}{Highly nonrepetitive sequences: winning strategies from the local lemma}.
+\emph{Random Structures Algorithms} \textbf{38} (2011), nos.~1--2, 140--161.
+
+\bibitem{schauz09}
+U. Schauz. \paperlink{10.37236/166}{Mr. Paint and Mrs. Correct}.
+\emph{Electron. J. Combin.} \textbf{16} (2009), no.~1, R77.
+
+\bibitem{schauz10}
+U. Schauz. \paperlink{10.37236/285}{Flexible color lists in Alon and Tarsi's theorem,
+and time scheduling with unreliable participants}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), no.~1, R13.
+
+\bibitem{scottsokal}
+A. D. Scott and A. D. Sokal.
+\paperlink{10.1007/s10955-004-2055-4}{The repulsive lattice gas, the independent-set
+polynomial, and the Lov\'asz local lemma}.
+\emph{J. Stat. Phys.} \textbf{118} (2005), nos.~5--6, 1151--1261.
+
+\bibitem{shearer}
+J. B. Shearer. \paperlink{10.1007/BF02579368}{On a problem of Spencer}.
+\emph{Combinatorica} \textbf{5} (1985), no.~3, 241--245.
+
+\bibitem{yu}
+J. Yu and G. Yu. A counterexample to the Alon--Krivelevich conjecture
+and a new lower bound for choosability of bipartite graphs.
+\arxivref{2610.42094} (2026).
+
+\bibitem{zhu}
+X. Zhu. \paperlink{10.37236/216}{On-line list colouring of graphs}.
+\emph{Electron. J. Combin.} \textbf{16} (2009), no.~1, R127.
+\end{thebibliography}
+\end{document}
